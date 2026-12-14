@@ -15,8 +15,8 @@ export default function AboutSection({ show }) {
     ['Country', d.country],
     ['Language', d.language],
     [isTv ? 'Episodes' : 'Runtime', isTv ? d.episodeCount : d.runtime],
-    [isTv ? 'Created by' : 'Director', d.director],
-    ['Writers', d.writers],
+    ['Director', d.director],
+    ['Written by', d.writers],
   ].filter(([, value]) => value)
 
   return (

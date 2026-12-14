@@ -8,6 +8,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import ShowImage from '../ui/ShowImage.jsx'
 import ShowTitle from './ShowTitle.jsx'
 import Fireflies from './Fireflies.jsx'
+import Dandelions from './Dandelions.jsx'
 import { typeLabel } from '../../content/loadShows.js'
 
 const EASE = [0.22, 1, 0.36, 1]
@@ -45,6 +46,7 @@ export default function ShowHero({ show, theme }) {
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-(image:--t-gradient-hero)" />
 
       {theme.heroEffect === 'fireflies' && <Fireflies />}
+      {theme.heroEffect === 'dandelions' && <Dandelions />}
 
       <div className="mx-auto w-full max-w-7xl px-5 pb-24 pt-36 md:px-8 md:pb-28">
         <motion.p

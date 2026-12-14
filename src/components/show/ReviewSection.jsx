@@ -33,9 +33,18 @@ const linedPaper = {
     'repeating-linear-gradient(to bottom, transparent 0, transparent calc(2.4rem - 1px), rgb(201 130 139 / 0.22) calc(2.4rem - 1px), rgb(201 130 139 / 0.22) 2.4rem)',
 }
 
+// Notebook paper: soft green dots on a 2.4rem grid, matching the line height
+const dottedPaper = {
+  backgroundImage: 'radial-gradient(circle, rgb(61 102 80 / 0.22) 1.2px, transparent 1.6px)',
+  backgroundSize: '1.6rem 2.4rem',
+  backgroundPosition: '0 -1.2rem',
+}
+
 export default function ReviewSection({ show, theme }) {
   const { diary } = show
   const isLetter = theme.reviewStyle === 'letter'
+  const isNotes = theme.reviewStyle === 'notes'
+  const paperStyle = isLetter ? linedPaper : isNotes ? dottedPaper : undefined
 
   // Spoiler guard: if data.js says reviewHasSpoilers: true, the review starts
   // blurred until the reader chooses to see it.
@@ -61,10 +70,11 @@ export default function ReviewSection({ show, theme }) {
             <article
               aria-label={`My review of ${show.title}`}
               className={`relative mt-10 rounded-[2rem] bg-t-surface px-6 py-10 shadow-[0_40px_80px_-40px_rgb(56_40_58/0.45)] md:px-14 md:py-14 ${
-                isLetter ? 'md:-rotate-[0.6deg]' : ''
+                isLetter ? 'md:-rotate-[0.6deg]' : isNotes ? 'md:rotate-[0.4deg]' : ''
               }`}
             >
               {isLetter && <PostageStamp year={show.year} />}
+              {isNotes && <OkayStamp />}
 
               {/* The date you watched it, written at the top like a letter */}
               {diary.watchedOn && (
@@ -86,7 +96,7 @@ export default function ReviewSection({ show, theme }) {
                   className={`font-t-heading text-xl leading-[2.4rem] text-t-text transition duration-700 ease-cinematic md:text-[1.35rem] ${
                     isHidden ? 'pointer-events-none select-none blur-md' : ''
                   }`}
-                  style={isLetter ? linedPaper : undefined}
+                  style={paperStyle}
                   // While hidden, `inert` makes the blurred text unreachable by
                   // keyboard and screen readers, so it can't be read by accident
                   inert={isHidden}
@@ -151,6 +161,24 @@ function SpoilerToggle({ isRevealed, onToggle }) {
         </svg>
         {isRevealed ? 'Hide spoilers' : 'Show spoilers'}
       </button>
+    </div>
+  )
+}
+
+// A round rubber stamp saying "It's okay", in the notebook's corner
+// (decorative: reviewStyle "notes")
+function OkayStamp() {
+  return (
+    <div
+      aria-hidden="true"
+      className="absolute right-5 top-5 grid size-20 -rotate-12 place-items-center rounded-full border-[3px] border-double border-t-accent text-center text-t-accent-text opacity-80 md:right-8 md:top-8 md:size-24"
+    >
+      <span className="font-t-hand text-2xl leading-[0.9] md:text-3xl">
+        it's
+        <br />
+        okay
+      </span>
+      <span className="absolute -bottom-1 text-sm">♥</span>
     </div>
   )
 }

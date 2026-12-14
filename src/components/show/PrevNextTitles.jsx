@@ -12,7 +12,9 @@ export default function PrevNextTitles({ show }) {
   if (!adjacent) return null // only one title so far
 
   return (
-    <nav aria-label="More titles" className="mx-auto mt-14 grid max-w-4xl gap-4 px-5 text-left sm:grid-cols-2">
+    <nav aria-label="More titles" className="mx-auto mt-14 grid max-w-4xl grid-cols-1 gap-4 px-5 text-left sm:grid-cols-2">
+      {/* min-w-0 on each card (below): lets a long title shorten with "…"
+          instead of stretching the grid wider than a phone screen */}
       <TitleLink target={adjacent.previous} direction="previous" />
       <TitleLink target={adjacent.next} direction="next" />
     </nav>
@@ -27,7 +29,7 @@ function TitleLink({ target, direction }) {
     <Link
       to={`/shows/${target.id}`}
       style={{ '--accent': theme.accent }}
-      className={`group flex items-center gap-4 rounded-[1.5rem] border border-white/15 bg-black/20 p-3 backdrop-blur transition duration-500 ease-cinematic hover:-translate-y-1 hover:border-(--accent) hover:shadow-[0_20px_50px_-20px_var(--accent)] ${
+      className={`group flex min-w-0 items-center gap-4 rounded-[1.5rem] border border-white/15 bg-black/20 p-3 backdrop-blur transition duration-500 ease-cinematic hover:-translate-y-1 hover:border-(--accent) hover:shadow-[0_20px_50px_-20px_var(--accent)] ${
         isNext ? 'flex-row-reverse text-right' : ''
       }`}
     >

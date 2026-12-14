@@ -12,6 +12,7 @@
 /* Per-title themes (each file sets the --t- variables for one title) */
 @import "./themes/theme-tokens.css";
 @import "./themes/miracle.css";
+@import "./themes/its-okay.css";
 
 
 /* ---------- 1. Design tokens ----------
@@ -116,6 +117,17 @@
   50%  { transform: translate(14px, -40px); opacity: 0.55; }
   85%  { opacity: 1; }
   100% { transform: translate(-10px, -90px); opacity: 0; }
+}
+
+/* Dandelion seeds: float upwards while swaying side to side and turning
+   slowly (It's Okay, That's Love's hero) */
+@keyframes dandelion {
+  0%   { transform: translate(0, 0) rotate(-8deg); opacity: 0; }
+  10%  { opacity: 1; }
+  30%  { transform: translate(26px, -90px) rotate(10deg); }
+  55%  { transform: translate(-14px, -190px) rotate(-6deg); }
+  80%  { transform: translate(30px, -290px) rotate(12deg); opacity: 0.9; }
+  100% { transform: translate(6px, -380px) rotate(-4deg); opacity: 0; }
 }
 
 /* A gentle up-and-down bob (used by the "scroll" cue) */

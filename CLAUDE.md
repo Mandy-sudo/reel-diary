@@ -77,6 +77,24 @@ Light, dreamy, soft, romantic, nostalgic, cute but sophisticated: a deliberate c
 Gradients are a big part of this theme: `linear-gradient(135deg, #FFF7F3, #F8E6E3)`, `linear-gradient(135deg, #E8B4B8, #C9828B)`, `linear-gradient(135deg, #38283A, #68445F)`, `linear-gradient(135deg, #FFFDF9, #E8B4B8)`.
 Elegant serif headings, clean sans-serif body.
 
+### Theme: It's Okay, That's Love: "Healing Notes" (`its-okay`)
+Calm, gentle, hopeful: a counselling room with the window open.
+
+| Colour | Hex | Use |
+|---|---|---|
+| Cream | `#FAF6EE` | Main backgrounds |
+| Paper | `#FFFDF8` | Cards |
+| Light sage | `#DDE8D8` | Soft gradients |
+| Deep sage | `#3D6650` | Buttons (cream text) |
+| Forest | `#2F4A3A` | Headings |
+| Deep green | `#22352A` | Dark sections, hero overlay |
+| Muted coral | `#E59A88` | Decoration only (2.1:1 on cream) |
+| Coral text | `#96463A` | Accent text |
+| Main text | `#2A322D` | Body text |
+
+Fonts: Fraunces (soft) headings, Nunito body, Nanum Pen Script handwriting.
+Title style `heart-line` (heartbeat line drawn under the title), hero effect `dandelions`, review style `notes` (dotted notebook + "it's okay" stamp).
+
 ## 5. Pages
 
 **Nav:** Home · Browse · About, plus my portfolio links.

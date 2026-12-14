@@ -46,6 +46,14 @@ function makeImageFinder(id) {
   }
 }
 
+// Removes <!-- notes --> from a review, so the template's instructions
+// never show up on the site. A review that is only notes becomes ''.
+// The pattern /<!--[\s\S]*?-->/g finds every "<!--", then anything
+// (including new lines), up to the nearest "-->".
+function removeComments(text) {
+  return text.replace(/<!--[\s\S]*?-->/g, '').trim()
+}
+
 // Build the final list of shows
 export const shows = Object.entries(dataFiles)
   .map(([path, module]) => {
@@ -54,7 +62,7 @@ export const shows = Object.entries(dataFiles)
     return {
       ...module.default, // "spread": copy every field from data.js into this object
       id,
-      review: reviewFiles[`./shows/${id}/review.md`]?.trim() ?? '',
+      review: removeComments(reviewFiles[`./shows/${id}/review.md`] ?? ''),
       image: makeImageFinder(id), // usage: show.image("poster.jpg")
     }
   })

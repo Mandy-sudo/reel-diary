@@ -13,6 +13,10 @@
 import '@fontsource-variable/cormorant-garamond'             // Miracle: elegant serif
 import '@fontsource-variable/cormorant-garamond/wght-italic.css' // …and its italics
 import '@fontsource-variable/caveat'                          // Miracle: handwriting
+import '@fontsource-variable/fraunces/soft.css'               // It's Okay: soft rounded serif
+import '@fontsource-variable/fraunces/soft-italic.css'        // …and its italics
+import '@fontsource-variable/nunito'                          // It's Okay: rounded body text
+import '@fontsource/nanum-pen-script'                         // It's Okay: Korean-made handwriting
 
 export const themes = {
   miracle: {
@@ -28,6 +32,19 @@ export const themes = {
     titleStyle: 'split-hand', // "Miracle" large serif + "Letters to the President" handwritten
     heroEffect: 'fireflies',  // drifting golden lights, like the film's key art
     reviewStyle: 'letter',    // the review looks like a handwritten letter
+  },
+
+  'its-okay': {
+    label: 'Healing Notes: sage, cream & coral',
+    className: 'theme-its-okay',
+
+    accent: '#9DBA98',
+    accentStrong: '#E59A88',
+    gradient: 'linear-gradient(135deg, #22352A 0%, #3D6650 55%, #E59A88 100%)',
+
+    titleStyle: 'heart-line',  // soft serif title over a hand-drawn heartbeat line
+    heroEffect: 'dandelions',  // dandelion seeds floating up: letting go, healing
+    reviewStyle: 'notes',      // a soft notebook card with an "It's okay" stamp
   },
 }
 

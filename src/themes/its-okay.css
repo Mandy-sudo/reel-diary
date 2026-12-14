@@ -1,0 +1,85 @@
+/* =========================================================
+   Theme: It's Okay, That's Love (2014): "Healing Notes"
+   ---------------------------------------------------------
+   Calm, gentle and hopeful, like a counselling room with the
+   window open. Soft sage green, warm cream and muted coral.
+   A soft rounded serif for headings, a rounded sans-serif for
+   body text, and Nanum Pen Script (handwriting by the Korean
+   company Naver) for little handwritten notes.
+
+   Contrast notes (WCAG AA needs 4.5:1 for normal text):
+   - Muted coral #E59A88 on cream is only 2.1:1, so it's used for
+     DECORATION only. Coral TEXT uses #96463A (5.1:1 or more on
+     every light background in this theme).
+   - Buttons are deep sage #3D6650 with cream text (6.1:1).
+   - Dark sections: cream text on #22352A (12.1:1), light sage on it (10.3:1).
+   ========================================================= */
+
+.theme-its-okay {
+  /* The palette */
+  --ok-cream: #FAF6EE;
+  --ok-paper: #FFFDF8;
+  --ok-sage-light: #DDE8D8;
+  --ok-sage: #9DBA98;
+  --ok-sage-deep: #3D6650;
+  --ok-forest: #2F4A3A;
+  --ok-deep: #22352A;
+  --ok-coral: #E59A88;
+  --ok-coral-soft: #F2C4B8;
+  --ok-text: #2A322D;
+
+  /* Mapping the palette onto the shared theme variables */
+  --t-bg: var(--ok-cream);
+  --t-surface: var(--ok-paper);
+  --t-dark: var(--ok-deep);
+  --t-text: var(--ok-text);
+  --t-heading: var(--ok-forest);
+  --t-muted: #4F6357;
+  --t-on-dark: var(--ok-cream);
+  --t-on-dark-muted: var(--ok-sage-light);
+  --t-accent: var(--ok-coral);
+  --t-accent-text: #96463A;
+  --t-button: var(--ok-sage-deep);
+  --t-on-button: var(--ok-cream);
+  --t-border: rgb(61 102 80 / 0.22);
+
+  --t-font-heading: "Fraunces Variable", Georgia, serif;
+  --t-font-body: "Nunito Variable", system-ui, sans-serif;
+  --t-font-hand: "Nanum Pen Script", cursive;
+
+  /* Gradients */
+  --t-gradient-page: linear-gradient(135deg, #FAF6EE, #EEF3EA);
+  --t-gradient-soft: linear-gradient(160deg, #FFFDF8, #DDE8D8);
+  --t-gradient-accent: linear-gradient(135deg, #CFE0CC, #F2C4B8);
+  --t-gradient-dark: linear-gradient(135deg, #22352A, #3D5C4A);
+  /* Hero overlay: deep green rising from the bottom so text stays readable */
+  --t-gradient-hero: linear-gradient(to top, #22352A 0%, rgb(34 53 42 / 0.78) 40%, rgb(61 102 80 / 0.3) 100%);
+
+  color-scheme: light;
+}
+
+/* Fraunces has a "softness" setting: 100 rounds off its sharp corners,
+   which suits a gentle, healing story. */
+.theme-its-okay .font-t-heading {
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+}
+
+/* Nanum Pen Script's letters are drawn small for their font size.
+   font-size-adjust scales the font so its lowercase letters are 0.6 of the
+   font size, so every size class (text-2xl, text-3xl…) still works. */
+.theme-its-okay .font-t-hand {
+  font-size-adjust: 0.6;
+}
+
+.theme-its-okay ::selection {
+  background: var(--ok-coral-soft);
+  color: var(--ok-deep);
+}
+
+/* Focus rings: gold doesn't show up on cream, so use deep sage here */
+.theme-its-okay :focus-visible {
+  outline-color: var(--ok-sage-deep);
+}
+.theme-its-okay .on-dark :focus-visible {
+  outline-color: var(--ok-coral-soft);
+}
