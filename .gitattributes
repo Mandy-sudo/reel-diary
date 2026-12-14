@@ -1,0 +1,10 @@
+# Store text files with Linux-style line endings (LF), on every computer.
+# Stops "LF will be replaced by CRLF" warnings on Windows.
+* text=auto eol=lf
+
+# Images are binary: never change them
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.avif binary

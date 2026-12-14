@@ -1,0 +1,71 @@
+/* =========================================================
+   theme-tokens.css: how per-title themes plug into Tailwind
+   ---------------------------------------------------------
+   Every show page uses the SAME components, but their colours
+   and fonts come from "theme variables" (all starting with --t-).
+   Each theme file (miracle.css, …) sets those variables inside
+   its own class, e.g. .theme-miracle { --t-bg: #FFF7F3; }.
+
+   @theme inline turns each variable into Tailwind classes:
+     --color-t-bg  →  bg-t-bg, text-t-bg, border-t-bg …
+     --font-t-heading  →  font-t-heading
+   "inline" means the class uses var(--t-bg) directly, so it
+   changes depending on which theme class wraps the page.
+   ========================================================= */
+
+@theme inline {
+  /* Backgrounds */
+  --color-t-bg: var(--t-bg);              /* page background */
+  --color-t-surface: var(--t-surface);    /* cards */
+  --color-t-dark: var(--t-dark);          /* dark sections */
+
+  /* Text */
+  --color-t-text: var(--t-text);          /* body text */
+  --color-t-heading: var(--t-heading);    /* headings */
+  --color-t-muted: var(--t-muted);        /* labels, secondary text */
+  --color-t-on-dark: var(--t-on-dark);    /* text on dark sections */
+  --color-t-on-dark-muted: var(--t-on-dark-muted);
+
+  /* Accents */
+  --color-t-accent: var(--t-accent);            /* decoration: borders, stars, glows */
+  --color-t-accent-text: var(--t-accent-text);  /* accent colour that's safe for text */
+  --color-t-button: var(--t-button);            /* button background */
+  --color-t-on-button: var(--t-on-button);      /* button text */
+  --color-t-border: var(--t-border);
+
+  /* Fonts */
+  --font-t-heading: var(--t-font-heading);
+  --font-t-body: var(--t-font-body);
+  --font-t-hand: var(--t-font-hand);      /* handwriting accent */
+}
+
+
+/* ---------- Default theme ----------
+   Used by any title that doesn't have its own theme yet:
+   the site's dark-and-gold look. */
+.theme-default {
+  --t-bg: #0c0a09;
+  --t-surface: #17130f;
+  --t-dark: #050404;
+  --t-text: #f7efe4;
+  --t-heading: #f7efe4;
+  --t-muted: #b5a998;
+  --t-on-dark: #f7efe4;
+  --t-on-dark-muted: #b5a998;
+  --t-accent: #e8a33d;
+  --t-accent-text: #e8a33d;
+  --t-button: #e8a33d;
+  --t-on-button: #0c0a09;
+  --t-border: rgb(232 163 61 / 0.25);
+
+  --t-font-heading: "Bebas Neue", "Arial Narrow", sans-serif;
+  --t-font-body: "Inter Variable", system-ui, sans-serif;
+  --t-font-hand: "Bebas Neue", sans-serif;
+
+  /* Gradients (used with bg-(image:--t-gradient-…)) */
+  --t-gradient-page: linear-gradient(180deg, #0c0a09, #17130f);
+  --t-gradient-soft: linear-gradient(135deg, #17130f, #231c16);
+  --t-gradient-accent: linear-gradient(135deg, #f6c873, #e8a33d);
+  --t-gradient-dark: linear-gradient(135deg, #050404, #17130f);
+  --t-gradient-hero: linear-gradient(to top, #0c0a09 0%, rgb(12 10 9 / 0.6) 45%, rgb(12 10 9 / 0.15) 100%);
+}

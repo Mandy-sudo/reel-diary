@@ -1,0 +1,144 @@
+/* =========================================================
+   index.css: global styles + the REEL DIARY design system
+   ---------------------------------------------------------
+   Most styling is written as Tailwind classes directly in the
+   components (e.g. className="text-gold font-display").
+   This file defines the *design tokens* those classes use:
+   our colours, fonts and a few custom effects.
+   ========================================================= */
+
+@import "tailwindcss";
+
+/* Per-title themes (each file sets the --t- variables for one title) */
+@import "./themes/theme-tokens.css";
+@import "./themes/miracle.css";
+
+
+/* ---------- 1. Design tokens ----------
+   Everything inside @theme becomes a Tailwind class automatically.
+   For example:
+     --color-gold     →  text-gold, bg-gold, border-gold …
+     --font-display   →  font-display
+   Change a value here and it updates across the whole site. */
+@theme {
+  /* Fonts */
+  --font-display: "Bebas Neue", "Arial Narrow", Impact, sans-serif; /* condensed all-caps headings */
+  --font-sans: "Inter Variable", system-ui, sans-serif;              /* body text */
+
+  /* Site shell colours: dark cinema + warm gold */
+  --color-ink: #0c0a09;             /* page background (warm near-black) */
+  --color-surface: #17130f;         /* cards, panels */
+  --color-surface-raised: #231c16;  /* hovered / raised cards */
+  --color-cream: #f7efe4;           /* main text */
+  --color-muted: #b5a998;           /* secondary text (passes WCAG AA on ink) */
+  --color-gold: #e8a33d;            /* main accent: buttons, highlights */
+  --color-gold-light: #f6c873;      /* hover states, focus rings */
+  --color-gold-deep: #b9771b;       /* gradient ends, pressed states */
+
+  /* Motion: one shared "feel" for transitions */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1); /* fast start, soft landing */
+}
+
+
+/* ---------- 2. Base styles ---------- */
+@layer base {
+  html {
+    color-scheme: dark;        /* dark scrollbars and form controls */
+    scroll-behavior: smooth;   /* smooth scrolling for #anchor links */
+  }
+
+  body {
+    background-color: var(--color-ink);
+    /* A soft golden glow at the top of every page, like stage lights */
+    background-image: radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      rgb(232 163 61 / 0.10),
+      transparent 70%
+    );
+    background-repeat: no-repeat;
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Visible focus ring for keyboard users (WCAG AA).
+     :focus-visible only shows it for keyboard focus, not mouse clicks. */
+  :focus-visible {
+    outline: 2px solid var(--color-gold-light);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+}
+
+
+/* ---------- 3. Custom effects ----------
+   @utility creates our own Tailwind classes. */
+
+/* Warm glow behind text, like a lit marquee sign */
+@utility text-glow {
+  text-shadow: 0 0 28px rgb(232 163 61 / 0.45);
+}
+
+/* Golden glow around a box (used on hover) */
+@utility glow-gold {
+  box-shadow:
+    0 0 0 1px rgb(232 163 61 / 0.45),
+    0 12px 40px -12px rgb(232 163 61 / 0.55);
+}
+
+/* Film-grain texture over the whole page for a cinematic feel.
+   The noise image is a tiny SVG written directly into the CSS. */
+@utility film-grain {
+  pointer-events: none; /* clicks pass straight through it */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+}
+
+
+/* Fills a progress bar from empty to full (used by the featured banner) */
+@keyframes progress-fill {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+
+/* Fireflies: a small light drifts upwards and gently pulses
+   (Miracle's hero, inspired by the glowing lights in its key art) */
+@keyframes firefly {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  15%  { opacity: 1; }
+  50%  { transform: translate(14px, -40px); opacity: 0.55; }
+  85%  { opacity: 1; }
+  100% { transform: translate(-10px, -90px); opacity: 0; }
+}
+
+/* A gentle up-and-down bob (used by the "scroll" cue) */
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(8px); }
+}
+
+
+/* ---------- 4. Reduced motion ----------
+   If someone has turned on "reduce motion" in their device settings,
+   switch off CSS animations and smooth scrolling.
+   (Motion animations are handled separately in App.jsx.) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

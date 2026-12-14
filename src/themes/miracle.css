@@ -1,0 +1,72 @@
+/* =========================================================
+   Theme: Miracle: Letters to the President (2021)
+   ---------------------------------------------------------
+   Light, dreamy, soft, romantic, nostalgic.
+   Dusty rose, plum and cream, with gradients everywhere.
+   Elegant serif headings + a handwritten accent, inspired by
+   the hand-lettered title on the official poster.
+
+   Contrast notes (WCAG AA needs 4.5:1 for normal text):
+   - Dusty rose #C9828B on cream is only 2.8:1, so it's used for
+     DECORATION only. Rose-coloured TEXT uses #9E5662 (5.0:1).
+   - Cream on dusty rose is also 2.8:1, so buttons are PLUM
+     with cream text (7.7:1).
+   ========================================================= */
+
+.theme-miracle {
+  /* The agreed palette */
+  --m-cream: #FFF7F3;
+  --m-white-cream: #FFFDF9;
+  --m-soft-pink: #E8B4B8;
+  --m-dusty-rose: #C9828B;
+  --m-plum: #68445F;
+  --m-deep-plum: #38283A;
+  --m-text: #302630;
+
+  /* Mapping the palette onto the shared theme variables */
+  --t-bg: var(--m-cream);
+  --t-surface: var(--m-white-cream);
+  --t-dark: var(--m-deep-plum);
+  --t-text: var(--m-text);
+  --t-heading: var(--m-plum);
+  --t-muted: var(--m-plum);
+  --t-on-dark: var(--m-cream);
+  --t-on-dark-muted: var(--m-soft-pink);
+  --t-accent: var(--m-dusty-rose);
+  --t-accent-text: #9E5662;
+  --t-button: var(--m-plum);
+  --t-on-button: var(--m-cream);
+  --t-border: rgb(201 130 139 / 0.35);
+
+  --t-font-heading: "Cormorant Garamond Variable", Georgia, serif;
+  --t-font-body: "Inter Variable", system-ui, sans-serif;
+  --t-font-hand: "Caveat Variable", cursive;
+
+  /* The four agreed gradients */
+  --t-gradient-page: linear-gradient(135deg, #FFF7F3, #F8E6E3);
+  --t-gradient-soft: linear-gradient(135deg, #FFFDF9, #E8B4B8);
+  --t-gradient-accent: linear-gradient(135deg, #E8B4B8, #C9828B);
+  --t-gradient-dark: linear-gradient(135deg, #38283A, #68445F);
+  /* Hero overlay: deep plum rising from the bottom so text stays readable */
+  --t-gradient-hero: linear-gradient(to top, #38283A 0%, rgb(56 40 58 / 0.75) 40%, rgb(104 68 95 / 0.25) 100%);
+
+  /* Light page: dark text selection, light scrollbars */
+  color-scheme: light;
+
+  /* Cormorant's default numbers dip below the line ("old-style");
+     lining numbers sit evenly, which reads better for dates and ratings. */
+  font-variant-numeric: lining-nums;
+}
+
+.theme-miracle ::selection {
+  background: var(--m-soft-pink);
+  color: var(--m-deep-plum);
+}
+
+/* Focus rings: gold doesn't show up on cream, so use plum here */
+.theme-miracle :focus-visible {
+  outline-color: var(--m-plum);
+}
+.theme-miracle .on-dark :focus-visible {
+  outline-color: var(--m-soft-pink);
+}
