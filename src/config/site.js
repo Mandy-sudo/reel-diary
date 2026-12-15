@@ -4,7 +4,7 @@
 export const site = {
   name: "REEL DIARY",
   description: "A personal diary of the movies and TV shows I've watched.",
-  ownerName: "JMandy",
+  ownerName: "Mandy",
 
   // Your links. Paste full URLs, e.g. "https://github.com/your-username"
   links: {
