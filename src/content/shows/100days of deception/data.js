@@ -12,10 +12,10 @@
 
 export default {
   // ---------- Basics ----------
-  title: '',
-  originalTitle: '',    // optional: original-language title
-  year: null,
-  type: 'movie',        // "movie" or "tv"
+  title: '100days of Deception',
+  originalTitle: '100일의 거짓말',    // optional: original-language title
+  year: 2026,
+  type: 'tv',        // "movie" or "tv"
   status: 'watched',    // "watched" or "watching"
   featured: false,      // show in the rotating banner on the Home page?
   theme: '',            // the visual theme's name (Claude suggests one, you approve)
@@ -28,14 +28,14 @@ export default {
   },
 
   // ---------- About (facts only) ----------
-  synopsis: [''],       // one string per paragraph
+  synopsis: ['Lee Ga-kyung dreams of escaping to America until resistance fighters recruit her for a 100-day undercover mission posing as an English interpreter inside the Government-General of Korea. Her plan complicates when she crosses paths with interpreter Kim Tae-woong, a Korean-born man raised under the Japanese name Sato Hideo.'],       // one string per paragraph
   details: {
     releaseDate: '',
-    country: '',
-    language: '',
+    country: 'South Korea',
+    language: 'Korean',
     genres: [],
     runtime: '',        // movies, e.g. '117 minutes'
-    episodeCount: '',   // TV, e.g. '16 episodes'
+    episodeCount: '16 episodes',   // TV, e.g. '16 episodes'
     director: '',
     writers: '',
   },
@@ -73,7 +73,7 @@ export default {
 
   // ---------- My diary ----------
   diary: {
-    watchedOn: '',          // 'YYYY-MM-DD'
+    watchedOn: '2026-12-12',          // 'YYYY-MM-DD'
     rewatchCount: null,
     whereWatched: '',
     favouriteQuote: '',
